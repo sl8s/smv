@@ -5,7 +5,7 @@ import (
 )
 
 type LocalError interface {
-	error
+	IError
 	EnumGuilty() EnumGuilty
 	Message() string
 	final()

@@ -5,7 +5,7 @@ import (
 )
 
 type NetworkError interface {
-	error
+	IError
 	StatusCode() int
 	NameStatusCode() string
 	DescriptionStatusCode() string

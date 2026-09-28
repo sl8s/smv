@@ -9,7 +9,7 @@
 ### Go
 
 ```sh
-go get github.com/sl8s/smv/packages/smvgo/v2@v2.1.1
+go get github.com/sl8s/smv/packages/smvgo/v2@v2.1.2
 ```
 
 ### Javascript/Typescript

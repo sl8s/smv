@@ -44,6 +44,8 @@ go get github.com/sl8s/smv/packages/smvgo/v2@v2.1.1
 >
 > In the "BaseException", "LocalException", "NetworkException" classes, the "toString" method needs to be renamed to "error".
 >
+> The "BaseException", "LocalException", "NetworkException" classes needs to be renamed to "BaseError", "LocalError", "NetworkError".
+>
 > Delete the "redPrint" method.
 >
 > The unit tests need to be rewritten to accommodate the new changes and must include comments ("Success", "First condition", "Second condition", etc..), as they provide more information than the source code itself due to the use of various input data and the verification of all conditions.
@@ -85,6 +87,8 @@ smv_dart:
 > In the "BaseException", "LocalException", "NetworkException" classes, the "initToConstructor" method must be removed.
 >
 > In the "BaseException", "LocalException", "NetworkException" classes, the "toString" method needs to be renamed to "error".
+>
+> The "BaseException", "LocalException", "NetworkException" classes needs to be renamed to "BaseError", "LocalError", "NetworkError".
 >
 > Delete the "redPrint" method and the "utility.dart" file.
 >

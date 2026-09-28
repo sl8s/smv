@@ -47,6 +47,8 @@ go get github.com/sl8s/smv/packages/smvgo/v2@v2.1.1
 > Delete the "redPrint" method.
 >
 > The unit tests need to be rewritten to accommodate the new changes and must include comments ("Success", "First condition", "Second condition", etc..), as they provide more information than the source code itself due to the use of various input data and the verification of all conditions.
+>
+> Delete the "ExceptionAdapter" class, because it's faster to use the exception directly.
 
 ### Dart
 
@@ -87,3 +89,5 @@ smv_dart:
 > Delete the "redPrint" method and the "utility.dart" file.
 >
 > The unit tests need to be rewritten to accommodate the new changes and must include comments ("Success", "First condition", "Second condition", etc..), as they provide more information than the source code itself due to the use of various input data and the verification of all conditions.
+>
+> Delete the "ExceptionAdapter" class, because it's faster to use the exception directly.

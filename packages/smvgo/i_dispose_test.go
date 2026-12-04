@@ -17,5 +17,5 @@ func TestIDisposeFuncDispose(t *testing.T) {
 	// Success
 	iD := &implementDispose{hasClose: false}
 	iD.Dispose()
-	assert.True(t, iD.hasClose)
+	assert.Equal(t, &implementDispose{hasClose: true}, iD)
 }

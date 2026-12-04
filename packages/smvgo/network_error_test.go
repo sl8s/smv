@@ -72,26 +72,16 @@ func TestNetworkErrorFuncNewNetworkError(t *testing.T) {
 		403,
 		"403 Forbidden",
 		"The server understood the request, but is refusing to fulfill it.",
-	).(networkError)
-	assert.Equal(
-		t,
-		"NetworkErrorTest",
-		nNE.source,
 	)
 	assert.Equal(
 		t,
-		403,
-		nNE.statusCode,
-	)
-	assert.Equal(
-		t,
-		"403 Forbidden",
-		nNE.nameStatusCode,
-	)
-	assert.Equal(
-		t,
-		"The server understood the request, but is refusing to fulfill it.",
-		nNE.descriptionStatusCode,
+		networkError{
+			source:                "NetworkErrorTest",
+			statusCode:            403,
+			nameStatusCode:        "403 Forbidden",
+			descriptionStatusCode: "The server understood the request, but is refusing to fulfill it.",
+		},
+		nNE,
 	)
 }
 

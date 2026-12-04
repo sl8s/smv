@@ -26,11 +26,10 @@ func TestLocalErrorFuncEnumGuilty(t *testing.T) {
 		enumGuilty: enumGuilty{value: "Developer"},
 		message:    "Ops",
 	}
-	eG := lE.EnumGuilty().(enumGuilty)
 	assert.Equal(
 		t,
-		"Developer",
-		eG.value,
+		enumGuilty{value: "Developer"},
+		lE.EnumGuilty(),
 	)
 }
 
@@ -54,21 +53,14 @@ func TestLocalErrorFuncNewLocalError(t *testing.T) {
 		"LocalErrorTest",
 		enumGuilty{value: "Developer"},
 		"Ops",
-	).(localError)
-	eG := nLE.enumGuilty.(enumGuilty)
-	assert.Equal(
-		t,
-		"LocalErrorTest",
-		nLE.source,
 	)
 	assert.Equal(
 		t,
-		"Developer",
-		eG.value,
-	)
-	assert.Equal(
-		t,
-		"Ops",
-		nLE.message,
+		localError{
+			source:     "LocalErrorTest",
+			enumGuilty: enumGuilty{value: "Developer"},
+			message:    "Ops",
+		},
+		nLE,
 	)
 }

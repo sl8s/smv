@@ -21,6 +21,5 @@ func TestIterationServiceFuncInstanceIterationService(t *testing.T) {
 	secondIIS := InstanceIterationService().(*iterationService)
 	iIS.structsMap["key1"] = struct{}{}
 	secondIIS.structsMap["key2"] = struct{}{}
-	assert.Equal(t, map[string]struct{}{"key1": struct{}{}, "key2": struct{}{}}, iIS.structsMap)
-	assert.Equal(t, map[string]struct{}{"key1": struct{}{}, "key2": struct{}{}}, secondIIS.structsMap)
+	assert.True(t, iIS == secondIIS)
 }

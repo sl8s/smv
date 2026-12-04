@@ -34,11 +34,8 @@ func TestIModelFuncId(t *testing.T) {
 func TestIModelFuncClone(t *testing.T) {
 	// Success
 	p := product{"id1", 100}
-	clonedP := p.Clone().(product)
-	assert.Equal(t, "id1", p.id)
-	assert.Equal(t, 100, p.price)
-	assert.Equal(t, "id1", clonedP.id)
-	assert.Equal(t, 100, clonedP.price)
+	clonedP := p.Clone()
+	assert.True(t, p == clonedP)
 }
 
 func TestIModelFuncToMap(t *testing.T) {

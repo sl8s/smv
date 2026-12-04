@@ -13,18 +13,15 @@ func TestEnumGuiltyFuncString(t *testing.T) {
 
 func TestEnumGuiltyFuncDeveloperByEnumGuilty(t *testing.T) {
 	// Success
-	eG := DeveloperByEnumGuilty().(enumGuilty)
-	assert.Equal(t, "Developer", eG.value)
+	assert.Equal(t, enumGuilty{value: "Developer"}, DeveloperByEnumGuilty())
 }
 
 func TestEnumGuiltyFuncDeviceByEnumGuilty(t *testing.T) {
 	// Success
-	eG := DeviceByEnumGuilty().(enumGuilty)
-	assert.Equal(t, "Device", eG.value)
+	assert.Equal(t, enumGuilty{value: "Device"}, DeviceByEnumGuilty())
 }
 
 func TestEnumGuiltyFuncUserByEnumGuilty(t *testing.T) {
 	// Success
-	eG := UserByEnumGuilty().(enumGuilty)
-	assert.Equal(t, "User", eG.value)
+	assert.Equal(t, enumGuilty{value: "User"}, UserByEnumGuilty())
 }

@@ -100,14 +100,14 @@ func TestIModelsFuncSetModels(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id5", name: "name5"},
 			{id: "id6", name: "name6"},
 			{id: "id7", name: "name7"},
 			{id: "id8", name: "name8"},
 			{id: "id9", name: "name9"},
-		},
-		cs.array,
+		}},
+		cs,
 	)
 }
 
@@ -127,26 +127,26 @@ func TestIModelsFuncClone(t *testing.T) {
 	clonedCs.array[2] = cat{id: "id2", name: "updatedName2"}
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
 			{id: "id2", name: "name2"},
 			{id: "id3", name: "name3"},
 			{id: "id4", name: "name4"},
 			{id: "id5", name: "name5"},
-		},
-		cs.array,
+		}},
+		cs,
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
 			{id: "id2", name: "updatedName2"},
 			{id: "id3", name: "name3"},
 			{id: "id4", name: "name4"},
-		},
-		clonedCs.array,
+		}},
+		clonedCs,
 	)
 }
 
@@ -203,12 +203,12 @@ func TestIModelsFuncAddFromIModelsAndNewModel(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
-		},
-		cs.array,
+		}},
+		cs,
 	)
 	assert.True(
 		t,
@@ -226,10 +226,10 @@ func TestIModelsFuncAddFromIModelsAndNewModel(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
-		},
-		secondCs.array,
+		}},
+		secondCs,
 	)
 	assert.True(
 		t,
@@ -251,11 +251,11 @@ func TestIModelsFuncUpdateFromIModelsAndNewModelById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "updatedName0"},
 			{id: "id0", name: "updatedName0"},
-		},
-		cs.array,
+		}},
+		cs,
 	)
 	assert.True(
 		t,
@@ -269,8 +269,8 @@ func TestIModelsFuncUpdateFromIModelsAndNewModelById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{},
-		secondCs.array,
+		&cats{array: []cat{}},
+		secondCs,
 	)
 	assert.True(
 		t,
@@ -289,11 +289,11 @@ func TestIModelsFuncUpdateFromIModelsAndNewModelById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "updatedName1"},
-		},
-		thirdCs.array,
+		}},
+		thirdCs,
 	)
 	assert.True(
 		t,
@@ -312,11 +312,11 @@ func TestIModelsFuncUpdateFromIModelsAndNewModelById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
-		},
-		fourthCs.array,
+		}},
+		fourthCs,
 	)
 	assert.True(
 		t,
@@ -339,10 +339,10 @@ func TestIModelsFuncDeleteFromIModelsAndIdById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id1", name: "name1"},
-		},
-		cs.array,
+		}},
+		cs,
 	)
 	assert.True(
 		t,
@@ -358,8 +358,8 @@ func TestIModelsFuncDeleteFromIModelsAndIdById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{},
-		secondCs.array,
+		&cats{array: []cat{}},
+		secondCs,
 	)
 	assert.True(
 		t,
@@ -378,11 +378,11 @@ func TestIModelsFuncDeleteFromIModelsAndIdById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
-		},
-		thirdCs.array,
+		}},
+		thirdCs,
 	)
 	assert.True(
 		t,
@@ -407,13 +407,13 @@ func TestIModelsFuncAddFromIModelsAndNewModels(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
 			{id: "id2", name: "name2"},
-		},
-		cs.array,
+		}},
+		cs,
 	)
 	assert.True(
 		t,
@@ -432,11 +432,11 @@ func TestIModelsFuncAddFromIModelsAndNewModels(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
-		},
-		secondCs.array,
+		}},
+		secondCs,
 	)
 	assert.True(
 		t,
@@ -458,11 +458,11 @@ func TestIModelsFuncAddFromIModelsAndNewModels(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
-		},
-		thirdCs.array,
+		}},
+		thirdCs,
 	)
 	assert.True(
 		t,
@@ -484,11 +484,11 @@ func TestIModelsFuncAddFromIModelsAndNewModels(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
-		},
-		fourthCs.array,
+		}},
+		fourthCs,
 	)
 	assert.True(
 		t,
@@ -514,12 +514,12 @@ func TestIModelsFuncUpdateFromIModelsAndNewModelsById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "updatedName0"},
 			{id: "id0", name: "updatedName0"},
 			{id: "id1", name: "updatedName1"},
-		},
-		cs.array,
+		}},
+		cs,
 	)
 	assert.True(
 		t,
@@ -538,8 +538,8 @@ func TestIModelsFuncUpdateFromIModelsAndNewModelsById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{},
-		secondCs.array,
+		&cats{array: []cat{}},
+		secondCs,
 	)
 	assert.True(
 		t,
@@ -558,11 +558,11 @@ func TestIModelsFuncUpdateFromIModelsAndNewModelsById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
-		},
-		thirdCs.array,
+		}},
+		thirdCs,
 	)
 	assert.True(
 		t,
@@ -585,11 +585,11 @@ func TestIModelsFuncUpdateFromIModelsAndNewModelsById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
-		},
-		fourthCs.array,
+		}},
+		fourthCs,
 	)
 	assert.True(
 		t,
@@ -612,12 +612,12 @@ func TestIModelsFuncUpdateFromIModelsAndNewModelsById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "updatedName0"},
 			{id: "id1", name: "name1"},
 			{id: "id2", name: "updatedName2"},
-		},
-		fifthCs.array,
+		}},
+		fifthCs,
 	)
 	assert.True(
 		t,
@@ -639,11 +639,11 @@ func TestIModelsFuncUpdateFromIModelsAndNewModelsById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
-		},
-		sixthCs.array,
+		}},
+		sixthCs,
 	)
 	assert.True(
 		t,
@@ -668,10 +668,10 @@ func TestIModelsFuncDeleteFromIModelsAndIdsById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id2", name: "name2"},
-		},
-		cs.array,
+		}},
+		cs,
 	)
 	assert.True(
 		t,
@@ -687,8 +687,8 @@ func TestIModelsFuncDeleteFromIModelsAndIdsById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{},
-		secondCs.array,
+		&cats{array: []cat{}},
+		secondCs,
 	)
 	assert.True(
 		t,
@@ -707,11 +707,11 @@ func TestIModelsFuncDeleteFromIModelsAndIdsById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
-		},
-		thirdCs.array,
+		}},
+		thirdCs,
 	)
 	assert.True(
 		t,
@@ -730,11 +730,11 @@ func TestIModelsFuncDeleteFromIModelsAndIdsById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
-		},
-		fourthCs.array,
+		}},
+		fourthCs,
 	)
 	assert.True(
 		t,
@@ -753,11 +753,11 @@ func TestIModelsFuncDeleteFromIModelsAndIdsById(t *testing.T) {
 	)
 	assert.Equal(
 		t,
-		[]cat{
+		&cats{array: []cat{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
-		},
-		fifthCs.array,
+		}},
+		fifthCs,
 	)
 	assert.True(
 		t,

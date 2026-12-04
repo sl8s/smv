@@ -82,15 +82,14 @@ func TestIModelRepositoryFuncDispose(t *testing.T) {
 	// Success
 	dR := &dogRepository{hasClose: false}
 	dR.Dispose()
-	assert.True(t, dR.hasClose)
+	assert.Equal(t, &dogRepository{hasClose: true}, dR)
 }
 
 func TestIModelRepositoryFuncFromMap(t *testing.T) {
 	// Success
 	dR := &dogRepository{hasClose: false}
 	d := dR.FromMap(map[string]any{"id": "id1", "name": "name1"})
-	assert.Equal(t, "id1", d.id)
-	assert.Equal(t, "name1", d.name)
+	assert.Equal(t, dog{id: "id1", name: "name1"}, d)
 }
 
 func TestIModelRepositoryFuncFromMaps(t *testing.T) {
@@ -108,11 +107,11 @@ func TestIModelRepositoryFuncFromMaps(t *testing.T) {
 	})
 	assert.Equal(
 		t,
-		[]dog{
+		dogs{array: []dog{
 			{id: "id0", name: "name0"},
 			{id: "id1", name: "name1"},
-		},
-		ds.array,
+		}},
+		ds,
 	)
 }
 

@@ -80,9 +80,9 @@ func (ss *shareService) DeleteListener(key string, listenerId string) error {
 
 func (ss *shareService) NotifyListener(key string, listenerId string, value any) error {
 	ss.mutex.Lock()
-	defer ss.mutex.Unlock()
 	listeners, existsListeners := ss.listenersMap[key]
 	if !existsListeners {
+		ss.mutex.Unlock()
 		return NewLocalError(
 			"ShareService",
 			DeveloperByEnumGuilty(),
@@ -91,29 +91,36 @@ func (ss *shareService) NotifyListener(key string, listenerId string, value any)
 	}
 	listener, existsListener := listeners[listenerId]
 	if !existsListener {
+		ss.mutex.Unlock()
 		return NewLocalError(
 			"ShareService",
 			DeveloperByEnumGuilty(),
 			fmt.Sprintf("No exists key and listenerId to notify listeners: %s -- %s", key, listenerId),
 		)
 	}
+	ss.mutex.Unlock()
 	listener(value)
 	return nil
 }
 
 func (ss *shareService) NotifyListeners(key string, value any) error {
 	ss.mutex.Lock()
-	defer ss.mutex.Unlock()
 	listeners, existsListeners := ss.listenersMap[key]
 	if !existsListeners {
+		ss.mutex.Unlock()
 		return NewLocalError(
 			"ShareService",
 			DeveloperByEnumGuilty(),
 			fmt.Sprintf("No exists key to notify listeners: %s", key),
 		)
 	}
+	callbacks := make([]func(event any), 0, len(listeners))
 	for _, listener := range listeners {
-		listener(value)
+		callbacks = append(callbacks, listener)
+	}
+	ss.mutex.Unlock()
+	for _, callback := range callbacks {
+		callback(value)
 	}
 	return nil
 }

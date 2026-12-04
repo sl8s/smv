@@ -2,7 +2,6 @@ version: "3"
 
 env:
   smvgo_directory: ./packages/smvgo
-  smv_dart_directory: ./packages/smv_dart
 tasks:
   go:download:
     dir: "{{.smvgo_directory}}"
@@ -28,23 +27,3 @@ tasks:
       - go fix ./...
       - go fmt ./...
       - go vet ./...
-  flutter:clean:
-    dir: "{{.smv_dart_directory}}"
-    cmds:
-      - flutter clean
-  flutter:download:
-    dir: "{{.smv_dart_directory}}"
-    cmds:
-      - flutter pub get
-  flutter:upgrade:
-    dir: "{{.smv_dart_directory}}"
-    cmds:
-      - flutter pub upgrade
-  flutter:outdated:
-    dir: "{{.smv_dart_directory}}"
-    cmds:
-      - flutter pub outdated
-  flutter:test:
-    dir: "{{.smv_dart_directory}}"
-    cmds:
-      - flutter test

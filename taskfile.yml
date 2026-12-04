@@ -3,7 +3,6 @@ version: "3"
 env:
   smvgo_directory: ./packages/smvgo
   smv_dart_directory: ./packages/smv_dart
-  smv_typescript_directory: ./packages/smv_typescript
 tasks:
   go:download:
     dir: "{{.smvgo_directory}}"
@@ -49,26 +48,3 @@ tasks:
     dir: "{{.smv_dart_directory}}"
     cmds:
       - flutter test
-  npm:download:
-    dir: "{{.smv_typescript_directory}}"
-    cmds:
-      - rm -rf node_modules/
-      - rm -rf package-lock.json
-      - npm run download
-  npm:build:
-    dir: "{{.smv_typescript_directory}}"
-    cmds:
-      - rm -rf dist/
-      - npm run build
-  npm:test:
-    dir: "{{.smv_typescript_directory}}"
-    cmds:
-      - npm run test
-  npm:drypack:
-    dir: "{{.smv_typescript_directory}}"
-    cmds:
-      - npm run drypack
-  npm:pack:
-    dir: "{{.smv_typescript_directory}}"
-    cmds:
-      - npm run pack
